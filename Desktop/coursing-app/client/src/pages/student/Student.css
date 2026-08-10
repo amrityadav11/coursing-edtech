@@ -1,0 +1,781 @@
+.student-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Header ── */
+.sp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e8ecf0;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.sp-header h1 {
+    font-size: 28px;
+    color: #1a1a2e;
+    margin: 0 0 4px;
+}
+
+.sp-header p {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+/* ── Buttons ── */
+.sp-btn-primary {
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #e94560, #c73652);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s;
+}
+
+.sp-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(233, 69, 96, 0.35);
+}
+
+.sp-btn-secondary {
+    padding: 10px 22px;
+    background: #f0f2f5;
+    color: #555;
+    border: none;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sp-btn-secondary:hover {
+    background: #dde2e8;
+}
+
+/* ── Stats ── */
+.sp-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.sp-stat-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    border-left: 5px solid #3498db;
+    transition: transform 0.2s;
+}
+
+.sp-stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.sp-stat-icon {
+    font-size: 30px;
+}
+
+.sp-stat-card h3 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin: 0;
+}
+
+.sp-stat-card p {
+    font-size: 13px;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+/* ── Section ── */
+.sp-section {
+    background: #fff;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.sp-section h2 {
+    font-size: 18px;
+    color: #1a1a2e;
+    margin: 0 0 20px;
+}
+
+.sp-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.sp-section-head h2 {
+    margin: 0;
+}
+
+.sp-link-more {
+    font-size: 14px;
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sp-link-more:hover {
+    text-decoration: underline;
+}
+
+.sp-loading {
+    color: #7f8c8d;
+    font-size: 15px;
+    padding: 20px 0;
+}
+
+/* ── Empty state ── */
+.sp-empty {
+    text-align: center;
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.sp-empty span {
+    font-size: 48px;
+}
+
+.sp-empty p {
+    font-size: 16px;
+    color: #7f8c8d;
+    margin: 0;
+}
+
+/* ── Course Cards Grid (Dashboard - 4 col) ── */
+.sp-courses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.sp-course-card {
+    border: 1px solid #e8ecf0;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fff;
+}
+
+.sp-course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.sp-course-thumb {
+    position: relative;
+    height: 140px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.sp-course-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sp-thumb-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-size: 40px;
+}
+
+.sp-level-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sp-course-body {
+    padding: 14px;
+}
+
+.sp-cat {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e94560;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sp-course-body h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 6px 0 4px;
+    line-height: 1.4;
+}
+
+.sp-course-body p {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin: 0 0 10px;
+}
+
+.sp-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.sp-progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #e8ecf0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.sp-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #27ae60, #1abc9c);
+    border-radius: 3px;
+    transition: width 0.3s;
+}
+
+.sp-progress-row span {
+    font-size: 12px;
+    font-weight: 700;
+    color: #555;
+    white-space: nowrap;
+}
+
+.sp-status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sp-btn-continue {
+    background: #f0f2f5;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #555;
+    transition: all 0.2s;
+}
+
+.sp-btn-continue:hover {
+    background: #3498db;
+    color: #fff;
+}
+
+/* ── Badges ── */
+.sp-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sp-badge.green {
+    background: #d4edda;
+    color: #155724;
+}
+
+.sp-badge.blue {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.sp-badge.gray {
+    background: #f0f2f5;
+    color: #7f8c8d;
+}
+
+.sp-badge.yellow {
+    background: #fff3cd;
+    color: #856404;
+}
+
+/* ── Recommended Grid ── */
+.sp-rec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.sp-rec-card {
+    border: 1px solid #e8ecf0;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sp-rec-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.sp-rec-thumb {
+    height: 120px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.sp-rec-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sp-rec-body {
+    padding: 12px;
+}
+
+.sp-rec-body h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 4px 0;
+    line-height: 1.4;
+}
+
+.sp-rec-body p {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin: 0 0 10px;
+}
+
+.sp-rec-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sp-price {
+    font-size: 16px;
+    font-weight: 800;
+    color: #27ae60;
+}
+
+.sp-btn-enroll {
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ── Quick Links ── */
+.sp-quick-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.sp-quick-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 16px;
+    background: #f8f9fb;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 1px solid #e8ecf0;
+}
+
+.sp-quick-card:hover {
+    background: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.sp-quick-card span {
+    font-size: 32px;
+}
+
+.sp-quick-card p {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 0;
+}
+
+/* ── My Courses full list ── */
+.sp-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.sp-filter-btn {
+    padding: 9px 18px;
+    border: 2px solid #e8ecf0;
+    background: #fff;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.sp-filter-btn:hover {
+    border-color: #e94560;
+    color: #e94560;
+}
+
+.sp-filter-btn.active {
+    background: #e94560;
+    color: #fff;
+    border-color: #e94560;
+}
+
+.sp-filter-count {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+.sp-filter-btn:not(.active) .sp-filter-count {
+    background: #f0f2f5;
+    color: #7f8c8d;
+}
+
+.sp-courses-grid-full {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sp-course-card-full {
+    display: flex;
+    gap: 20px;
+    background: #fff;
+    border: 1px solid #e8ecf0;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.sp-course-card-full:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+.spcf-thumb {
+    width: 200px;
+    flex-shrink: 0;
+    height: 140px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.spcf-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.spcf-body {
+    flex: 1;
+    padding: 16px 0;
+}
+
+.spcf-body h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 4px 0 6px;
+}
+
+.spcf-instructor {
+    font-size: 13px;
+    color: #7f8c8d;
+    margin: 0 0 8px;
+}
+
+.spcf-desc {
+    font-size: 13px;
+    color: #7f8c8d;
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.spcf-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 10px;
+}
+
+.spcf-actions {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* ── Profile ── */
+.sp-msg-success {
+    background: #d4edda;
+    color: #155724;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.sp-profile-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 28px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.sp-profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e94560, #c73652);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.sp-profile-card h2 {
+    font-size: 22px;
+    color: #1a1a2e;
+    margin: 0 0 4px;
+}
+
+.sp-profile-card p {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin: 4px 0 0;
+}
+
+.sp-role-badge {
+    display: inline-block;
+    background: #e94560;
+    color: #fff;
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sp-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.sp-info-item {
+    background: #f8f9fb;
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.sp-info-item label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.sp-info-item p {
+    font-size: 14px;
+    color: #1a1a2e;
+    margin: 0;
+    font-weight: 600;
+}
+
+.sp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sp-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.sp-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sp-form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1a1a2e;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.sp-form-group input,
+.sp-form-group textarea {
+    padding: 11px 14px;
+    border: 1.5px solid #dde2e8;
+    border-radius: 7px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #fafbfc;
+    transition: all 0.2s;
+}
+
+.sp-form-group input:focus,
+.sp-form-group textarea:focus {
+    outline: none;
+    border-color: #e94560;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.1);
+}
+
+.sp-form-group input:disabled {
+    background: #f0f2f5;
+    cursor: not-allowed;
+}
+
+.sp-form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .sp-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sp-courses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-rec-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sp-quick-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sp-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .student-page {
+        padding: 16px;
+    }
+
+    .sp-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sp-rec-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sp-quick-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sp-course-card-full {
+        flex-direction: column;
+    }
+
+    .spcf-thumb {
+        width: 100%;
+        height: 160px;
+    }
+
+    .spcf-actions {
+        align-items: stretch;
+        padding: 0 16px 16px;
+    }
+
+    .sp-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

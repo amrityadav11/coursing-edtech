@@ -1,0 +1,29 @@
+.instructor-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f5f7fa;
+}
+
+.instructor-main {
+    flex: 1;
+    margin-left: 260px;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+    .instructor-layout {
+        flex-direction: column;
+    }
+
+    .instructor-main {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .instructor-main {
+        padding: 15px;
+    }
+}

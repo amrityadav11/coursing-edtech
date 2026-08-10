@@ -1,0 +1,170 @@
+.instructor-sidebar {
+    width: 260px;
+    background-color: #2c3e50;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+}
+
+.sidebar-header {
+    padding: 25px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #3498db;
+}
+
+.sidebar-menu {
+    flex: 1;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.menu-item:hover {
+    background-color: rgba(52, 152, 219, 0.1);
+    border-left-color: #3498db;
+    padding-left: 22px;
+}
+
+.menu-item.active {
+    background-color: #3498db;
+    border-left-color: #2980b9;
+    color: white;
+}
+
+.menu-item .icon {
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #c0392b;
+    transform: translateX(5px);
+}
+
+.logout-btn .icon {
+    font-size: 16px;
+}
+
+/* Scrollbar Styling */
+.instructor-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.instructor-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.instructor-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.instructor-sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+    .instructor-sidebar {
+        width: 200px;
+    }
+
+    .menu-item {
+        padding: 12px 15px;
+        font-size: 14px;
+        gap: 10px;
+    }
+
+    .menu-item .icon {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .instructor-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    .sidebar-header {
+        flex-shrink: 0;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .menu-item {
+        flex-shrink: 0;
+        border-left: none;
+        border-bottom: 4px solid transparent;
+        padding: 12px 15px;
+    }
+
+    .menu-item:hover {
+        border-left: none;
+        border-bottom-color: #3498db;
+    }
+
+    .menu-item.active {
+        border-left: none;
+        border-bottom-color: #2980b9;
+    }
+
+    .sidebar-footer {
+        flex-shrink: 0;
+        margin-left: auto;
+    }
+}
